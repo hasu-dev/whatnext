@@ -37,6 +37,14 @@ function checkValue(fail, key, rule, val) {
   }
 }
 
+// Date.parse rolls impossible dates over (2027-02-30 becomes March 2), so a
+// date or timestamp is only real if it formats back to itself.
+function isRealDate(value) {
+  const iso = value.includes('T') ? `${value}Z` : `${value}T00:00:00Z`
+  const ms = Date.parse(iso)
+  return !Number.isNaN(ms) && new Date(ms).toISOString().startsWith(value)
+}
+
 for (const file of files) {
   const path = join(dir, file)
   let entry
@@ -68,7 +76,7 @@ for (const file of files) {
     }
   }
   for (const key of ['deadline', 'abstractDeadline', 'updatedAt']) {
-    if (entry[key] && Number.isNaN(Date.parse(entry[key]))) fail(`${key} "${entry[key]}" is not a valid date`)
+    if (typeof entry[key] === 'string' && !isRealDate(entry[key])) fail(`${key} "${entry[key]}" is not a valid date`)
   }
   if (entry.abstractDeadline && entry.deadline && entry.abstractDeadline > entry.deadline) {
     fail(`abstractDeadline ${entry.abstractDeadline} is after deadline ${entry.deadline}`)

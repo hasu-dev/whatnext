@@ -62,8 +62,8 @@
     },
     "tz": {
       "type": "string",
-      "pattern": "^(AoE|UTC([+-]\\d{1,2}(:\\d{2})?)?)$",
-      "description": "Deadline timezone: AoE (default when omitted), UTC, or a fixed offset like UTC+8 / UTC-5:30. The deadline timestamp is interpreted in this timezone. For DST zones, use the offset in effect on the deadline date."
+      "pattern": "^(AoE|UTC([+-](0?\\d|1[0-4])(:[0-5]\\d)?)?)$",
+      "description": "Deadline timezone: AoE (default when omitted), UTC, or a fixed offset of at most 14 hours like UTC+8 / UTC-5:30. The deadline timestamp is interpreted in this timezone. For DST zones, use the offset in effect on the deadline date."
     },
     "location": {
       "type": "string",
