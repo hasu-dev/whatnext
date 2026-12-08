@@ -49,13 +49,13 @@ export function parseQuery(raw: string): ParsedQuery {
     if (!term.value) continue
     if (negated) {
       excludes.push(term)
-      orPending = false
     } else if (orPending && groups.length > 0) {
       groups[groups.length - 1].push(term)
-      orPending = false
     } else {
       groups.push([term])
     }
+    // an OR binds only the term right after it
+    orPending = false
   }
   return { groups, excludes }
 }
