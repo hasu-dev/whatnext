@@ -16,5 +16,6 @@
   "website": "https://s2026.siggraph.org",
   "weight": 14,
   "featured": false,
-  "updatedAt": "2026-07-30"
+  "updatedAt": "2026-07-30",
+  "archived": true
 }
