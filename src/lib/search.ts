@@ -49,13 +49,13 @@ export function parseQuery(raw: string): ParsedQuery {
     if (!term.value) continue
     if (negated) {
       excludes.push(term)
-      orPending = false
     } else if (orPending && groups.length > 0) {
       groups[groups.length - 1].push(term)
-      orPending = false
     } else {
       groups.push([term])
     }
+    // an OR binds only the term right after it
+    orPending = false
   }
   return { groups, excludes }
 }
@@ -76,4 +76,15 @@ function termMatches(term: Term, conf: Conference): boolean {
 export function matchesQuery(conf: Conference, parsed: ParsedQuery): boolean {
   if (parsed.excludes.some((t) => termMatches(t, conf))) return false
   return parsed.groups.every((group) => group.some((t) => termMatches(t, conf)))
+}
+
+/**
+ * A search miss is a non-empty query that matches nothing in the whole
+ * dataset: a coverage gap. Results hidden only by the field, starred or
+ * horizon filters are not misses.
+ */
+export function isSearchMiss(conferences: Conference[], query: string): boolean {
+  if (!query.trim()) return false
+  const parsed = parseQuery(query)
+  return !conferences.some((conf) => matchesQuery(conf, parsed))
 }

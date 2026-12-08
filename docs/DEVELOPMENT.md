@@ -8,6 +8,7 @@ transitions · CSS design tokens for both themes · Cloudflare Pages
 npm install
 npm run dev        # local dev on http://localhost:5173
 npm run build      # validates data, builds data index + OG images + site
+npm test           # unit tests (vitest), in tests/
 npm run validate:data
 ```
 

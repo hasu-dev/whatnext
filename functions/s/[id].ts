@@ -53,7 +53,6 @@ export const onRequestGet: PagesFunction<Env> = async (ctx) => {
   const canonical = `${url.origin}/s/${conf.id}`
 
   const meta = [
-    `<title>${esc(title)}</title>`,
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(description)}">`,
     `<meta property="og:image" content="${esc(image)}">`,
@@ -63,7 +62,11 @@ export const onRequestGet: PagesFunction<Env> = async (ctx) => {
     `<meta name="description" content="${esc(description)}">`,
   ].join('\n    ')
 
-  const html = (await shell.text()).replace('</head>', `    ${meta}\n  </head>`)
+  // replace the shell's own <title> rather than adding a second one, which
+  // browsers would ignore since they use the first
+  const html = (await shell.text())
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+    .replace('</head>', `    ${meta}\n  </head>`)
 
   if (ctx.env.DB) {
     ctx.waitUntil(upsertCount(ctx.env.DB, conf.id, 'view').catch(() => {}))

@@ -8,3 +8,4 @@ worker/seed.sql
 data/index.json
 public/og/
 .cache/
+coverage/
