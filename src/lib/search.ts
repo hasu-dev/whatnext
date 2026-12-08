@@ -77,3 +77,14 @@ export function matchesQuery(conf: Conference, parsed: ParsedQuery): boolean {
   if (parsed.excludes.some((t) => termMatches(t, conf))) return false
   return parsed.groups.every((group) => group.some((t) => termMatches(t, conf)))
 }
+
+/**
+ * A search miss is a non-empty query that matches nothing in the whole
+ * dataset: a coverage gap. Results hidden only by the field, starred or
+ * horizon filters are not misses.
+ */
+export function isSearchMiss(conferences: Conference[], query: string): boolean {
+  if (!query.trim()) return false
+  const parsed = parseQuery(query)
+  return !conferences.some((conf) => matchesQuery(conf, parsed))
+}

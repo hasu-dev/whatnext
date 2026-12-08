@@ -11,7 +11,7 @@ import { useIsMobile } from './hooks/useIsMobile'
 import { loadConferences } from './data/loader'
 import { daysUntil, deadlineDate, formatCountdown, statusOf } from './lib/status'
 import type { TileRect } from './types'
-import { matchesQuery, parseQuery } from './lib/search'
+import { isSearchMiss, matchesQuery, parseQuery } from './lib/search'
 import { reportEvent, reportSearchMiss } from './lib/events'
 
 const CONFERENCES = loadConferences()
@@ -138,11 +138,12 @@ export default function App() {
     })
   }, [query, activeFields, horizon, favesOnly, favorites])
 
-  // report queries that found nothing (incl. tag misses) as coverage
-  // backlog — debounced, deduped per session, no other context attached
+  // report queries that match nothing in the dataset (incl. tag misses) as
+  // coverage backlog — debounced, deduped per session, no other context attached
   const missReported = useRef(new Set<string>())
+  const searchMiss = useMemo(() => isSearchMiss(CONFERENCES, query), [query])
   useEffect(() => {
-    if (!query.trim() || visible.length > 0) return
+    if (!searchMiss) return
     const q = query.trim().toLowerCase()
     if (missReported.current.has(q)) return
     const t = setTimeout(() => {
@@ -150,7 +151,7 @@ export default function App() {
       reportSearchMiss(q)
     }, 1200)
     return () => clearTimeout(t)
-  }, [query, visible.length])
+  }, [query, searchMiss])
 
   // trending = velocity normalized within the conference's field, so small
   // venues can surface; never driven by absolute counts
