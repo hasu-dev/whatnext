@@ -154,7 +154,11 @@ export function Tile({ rect, selected, faved, trending, onSelect, onFave, onTagC
       onClick={onSelect}
       role="button"
       tabIndex={0}
-      onKeyDown={(e) => e.key === 'Enter' && onSelect()}
+      onKeyDown={(e) => {
+        // Enter on a nested star, tag or action button bubbles up to here;
+        // only Enter on the tile itself toggles the selection
+        if (e.target === e.currentTarget && e.key === 'Enter') onSelect()
+      }}
       aria-label={`${conf.name} ${conf.year}, deadline ${shortDate}`}
     >
       {micro ? (
