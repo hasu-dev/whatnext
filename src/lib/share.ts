@@ -4,11 +4,12 @@ import { reportEvent } from './events'
 
 /**
  * Share a conference. On touch devices with the Web Share API this opens
- * the native iOS/Android share sheet; elsewhere it copies the share URL.
+ * the native iOS/Android share sheet; elsewhere it copies the share URL,
+ * or shows it in a prompt when the clipboard can't be written.
  * Must be called directly from a user gesture (navigator.share requires
  * it), so keep it first in the click handler — no awaits before it.
  */
-export async function shareConference(conf: Conference): Promise<'shared' | 'copied' | 'cancelled'> {
+export async function shareConference(conf: Conference): Promise<'shared' | 'copied' | 'shown' | 'cancelled'> {
   const url = `${location.origin}/s/${conf.id}`
   const nativeCapable = typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches
 
@@ -28,9 +29,12 @@ export async function shareConference(conf: Conference): Promise<'shared' | 'cop
   }
 
   try {
-    await navigator.clipboard?.writeText(url)
+    await navigator.clipboard.writeText(url)
   } catch {
-    /* clipboard unavailable — the /s/ URL is still visible in the sheet-less fallback */
+    // no clipboard here (insecure context, permission denied, or the page
+    // lost focus): show the link so it can still be copied by hand
+    window.prompt('Copy this link to share it', url)
+    return 'shown'
   }
   reportEvent('share', conf.id)
   return 'copied'
