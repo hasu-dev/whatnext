@@ -1,0 +1,19 @@
+{
+  "id": "ijcai-2027",
+  "name": "IJCAI",
+  "fullName": "International Joint Conference on Artificial Intelligence",
+  "year": 2027,
+  "field": "AI/ML",
+  "tags": [
+    "ai",
+    "machine-learning",
+    "knowledge-representation"
+  ],
+  "deadline": "2027-01-11T23:59:59",
+  "abstractDeadline": "2027-01-04T23:59:59",
+  "location": "Kyoto, Japan",
+  "website": "https://2027.ijcai.org",
+  "weight": 12,
+  "featured": false,
+  "updatedAt": "2026-12-08"
+}
