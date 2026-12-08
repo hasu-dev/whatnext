@@ -1,0 +1,20 @@
+{
+  "id": "icml-2027",
+  "name": "ICML",
+  "fullName": "International Conference on Machine Learning",
+  "year": 2027,
+  "field": "AI/ML",
+  "tags": [
+    "machine-learning",
+    "deep-learning",
+    "ai",
+    "statistics"
+  ],
+  "deadline": "2027-01-22T23:59:59",
+  "abstractDeadline": "2027-01-14T23:59:59",
+  "location": "Rio de Janeiro, Brazil",
+  "website": "https://icml.cc/Conferences/2027",
+  "weight": 20,
+  "featured": true,
+  "updatedAt": "2026-12-08"
+}
