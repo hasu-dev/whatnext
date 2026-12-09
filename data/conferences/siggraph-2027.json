@@ -1,0 +1,20 @@
+{
+  "id": "siggraph-2027",
+  "name": "SIGGRAPH",
+  "fullName": "ACM SIGGRAPH Conference on Computer Graphics and Interactive Techniques",
+  "year": 2027,
+  "field": "GRAPHICS",
+  "tags": [
+    "graphics",
+    "rendering",
+    "ar-vr"
+  ],
+  "deadline": "2027-01-28T22:00:00",
+  "abstractDeadline": "2027-01-21T22:00:00",
+  "tz": "UTC",
+  "location": "Anaheim, USA",
+  "website": "https://s2027.siggraph.org",
+  "weight": 14,
+  "featured": false,
+  "updatedAt": "2026-12-08"
+}
