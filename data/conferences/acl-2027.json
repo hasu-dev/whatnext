@@ -1,0 +1,20 @@
+{
+  "id": "acl-2027",
+  "name": "ACL",
+  "fullName": "Annual Meeting of the Association for Computational Linguistics",
+  "year": 2027,
+  "field": "NLP",
+  "tags": [
+    "nlp",
+    "llm",
+    "speech",
+    "machine-learning"
+  ],
+  "deadline": "2027-01-04T23:59:59",
+  "deadlineNote": "ARR submission",
+  "location": "Kyoto, Japan",
+  "website": "https://2027.aclweb.org",
+  "weight": 18,
+  "featured": true,
+  "updatedAt": "2026-12-09"
+}
