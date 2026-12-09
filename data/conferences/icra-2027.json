@@ -11,11 +11,11 @@
     "reinforcement-learning",
     "robotics"
   ],
-  "deadline": "2026-09-16T07:59:59",
-  "tz": "UTC+1",
+  "deadline": "2026-09-16T23:59:59",
+  "tz": "UTC-7",
   "location": "Seoul, Republic of Korea",
   "website": "https://2027.ieee-icra.org/",
   "weight": 20,
   "featured": false,
-  "updatedAt": "2026-07-30"
+  "updatedAt": "2026-12-08"
 }
