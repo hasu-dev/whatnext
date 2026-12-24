@@ -1,0 +1,15 @@
+{
+  "id": "encals-2027",
+  "name": "ENCALS",
+  "fullName": "Annual Meeting of the European Network to Cure ALS",
+  "year": 2027,
+  "field": "NEURO",
+  "deadline": "2027-02-10T23:59:59",
+  "deadlineNote": "Abstracts; cutoff hour not published",
+  "tz": "UTC+1",
+  "location": "Lübeck, Germany",
+  "website": "https://encals2027.com",
+  "weight": 9,
+  "featured": false,
+  "updatedAt": "2026-12-24"
+}
