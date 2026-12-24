@@ -1,0 +1,21 @@
+{
+  "id": "vldb-2027",
+  "name": "VLDB",
+  "fullName": "International Conference on Very Large Data Bases",
+  "year": 2027,
+  "field": "DATA",
+  "tags": [
+    "databases",
+    "data-mining",
+    "systems"
+  ],
+  "deadline": "2027-01-01T17:00:00",
+  "abstractDeadline": "2026-12-25T17:00:00",
+  "deadlineNote": "January round; monthly rounds to 1 Mar 2027",
+  "tz": "UTC-8",
+  "location": "Athens, Greece",
+  "website": "https://www.vldb.org/2027/",
+  "weight": 18,
+  "featured": false,
+  "updatedAt": "2026-12-24"
+}
