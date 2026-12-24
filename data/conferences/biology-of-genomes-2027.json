@@ -1,0 +1,15 @@
+{
+  "id": "biology-of-genomes-2027",
+  "name": "BIO OF GENOMES",
+  "fullName": "The Biology of Genomes, Cold Spring Harbor Laboratory",
+  "year": 2027,
+  "field": "GENOMICS",
+  "deadline": "2027-02-19T23:59:59",
+  "deadlineNote": "Abstracts; cutoff hour not published",
+  "tz": "UTC-5",
+  "location": "Cold Spring Harbor, USA",
+  "website": "https://meetings.cshl.edu/meetings.aspx?meet=GENOME",
+  "weight": 12,
+  "featured": false,
+  "updatedAt": "2026-12-24"
+}
