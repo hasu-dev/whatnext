@@ -1,0 +1,18 @@
+{
+  "id": "ismb-eccb-2027",
+  "name": "ISMB/ECCB",
+  "fullName": "Intelligent Systems for Molecular Biology / European Conference on Computational Biology",
+  "year": 2027,
+  "field": "COMP BIO",
+  "tags": [
+    "machine-learning",
+    "statistics"
+  ],
+  "deadline": "2027-01-14T23:59:59",
+  "deadlineNote": "Proceedings papers; talk/poster abstracts 8 Apr",
+  "location": "Copenhagen, Denmark",
+  "website": "https://www.iscb.org/ismbeccb2027/home",
+  "weight": 14,
+  "featured": false,
+  "updatedAt": "2026-12-24"
+}
