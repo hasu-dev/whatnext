@@ -25,7 +25,9 @@ GitHub — fixing a deadline is one click, adding a conference is one PR.
   `field:vision` restricts a facet, `-workshop` or `NOT x` excludes,
   `a OR b` alternates (space means AND).
 - **Filter chips** — fields on the left, your **Starred** set and
-  **Add conf** on the right. Stars live in your browser only.
+  **Hide closed** and **Add conf** on the right. Hide closed removes
+  passed deadlines from the map (TBA entries stay). Stars and this
+  setting live in your browser only.
 - **Timeline** (bottom) — click Week / Month / Quarter / Year to keep
   only deadlines within that horizon; the numbers between anchors count
   deadlines per interval.

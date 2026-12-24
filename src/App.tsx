@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Plus, Star } from 'lucide-react'
+import { EyeOff, Plus, Star } from 'lucide-react'
 import { TopBar, type ThemeName } from './components/TopBar'
 import { Tile } from './components/Tile'
 import { Timeline } from './components/Timeline'
@@ -67,6 +67,7 @@ export default function App() {
   const [horizon, setHorizon] = useState<number | null>(null)
   const [zen, setZen] = useState(false)
   const [favesOnly, setFavesOnly] = useState(false)
+  const [hideClosed, setHideClosed] = useState(() => localStorage.getItem('hideClosed') === 'true')
   const [addOpen, setAddOpen] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
   const [peek, setPeek] = useState<TileRect | null>(null)
@@ -81,6 +82,10 @@ export default function App() {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('theme', theme)
   }, [theme])
+
+  useEffect(() => {
+    localStorage.setItem('hideClosed', String(hideClosed))
+  }, [hideClosed])
 
   useEffect(() => {
     const el = mapRef.current
@@ -130,13 +135,12 @@ export default function App() {
     return CONFERENCES.filter((c) => {
       if (favesOnly && !favorites.has(c.id)) return false
       if (activeFields.size > 0 && !activeFields.has(c.field)) return false
-      if (horizon !== null) {
-        const days = daysUntil(c.deadline, c.tz)
-        if (days < 0 || days > horizon) return false
-      }
+      const days = daysUntil(c.deadline, c.tz)
+      if (hideClosed && statusOf(days, c.nextCycleExpected) === 'CLOSED') return false
+      if (horizon !== null && (days < 0 || days > horizon)) return false
       return matchesQuery(c, parsed)
     })
-  }, [query, activeFields, horizon, favesOnly, favorites])
+  }, [query, activeFields, horizon, favesOnly, favorites, hideClosed])
 
   // report queries that match nothing in the dataset (incl. tag misses) as
   // coverage backlog — debounced, deduped per session, no other context attached
@@ -226,6 +230,14 @@ export default function App() {
             <Star size={10} strokeWidth={1.75} fill={favesOnly ? 'currentColor' : 'none'} />
             Starred{favorites.size > 0 ? ` (${favorites.size})` : ''}
           </button>
+          <button
+            className={`chip chip--closed ${hideClosed ? 'is-active' : ''}`}
+            onClick={() => setHideClosed((v) => !v)}
+            aria-pressed={hideClosed}
+          >
+            <EyeOff size={10} strokeWidth={1.75} />
+            Hide closed
+          </button>
           <button className="chip chip--add" onClick={() => setAddOpen(true)}>
             <Plus size={10} strokeWidth={2} />
             Add conf
@@ -240,7 +252,7 @@ export default function App() {
         <main className="feed" ref={mapRef}>
           {visible.length === 0 && (
             <div className="treemap__empty">
-              {favesOnly ? 'NO STARRED CONFERENCES YET — TAP A ☆ ON A CARD' : 'NO CONFERENCES MATCH'}
+              {favesOnly && favorites.size === 0 ? 'NO STARRED CONFERENCES YET — TAP A ☆ ON A CARD' : 'NO CONFERENCES MATCH'}
             </div>
           )}
           {(() => {
@@ -271,7 +283,7 @@ export default function App() {
       <main className="treemap" ref={mapRef}>
         {rects.length === 0 && (
           <div className="treemap__empty">
-            {favesOnly ? 'NO STARRED CONFERENCES YET — CLICK A ☆ ON A TILE' : 'NO CONFERENCES MATCH'}
+            {favesOnly && favorites.size === 0 ? 'NO STARRED CONFERENCES YET — CLICK A ☆ ON A TILE' : 'NO CONFERENCES MATCH'}
           </div>
         )}
         {rects.map((r) => (
