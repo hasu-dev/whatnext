@@ -1,0 +1,15 @@
+{
+  "id": "aaic-2027",
+  "name": "AAIC",
+  "fullName": "Alzheimer's Association International Conference",
+  "year": 2027,
+  "field": "NEURO",
+  "deadline": "2027-01-11T23:59:59",
+  "deadlineNote": "Abstracts; ISTAART members 18 Jan; cutoff hour not published",
+  "tz": "UTC-5",
+  "location": "Chicago, USA",
+  "website": "https://aaic.alz.org",
+  "weight": 18,
+  "featured": true,
+  "updatedAt": "2026-12-24"
+}
