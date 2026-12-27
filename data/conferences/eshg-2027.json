@@ -1,0 +1,15 @@
+{
+  "id": "eshg-2027",
+  "name": "ESHG",
+  "fullName": "European Human Genetics Conference",
+  "year": 2027,
+  "field": "GENOMICS",
+  "deadline": "2027-02-04T23:59:59",
+  "deadlineNote": "Abstracts",
+  "tz": "UTC+1",
+  "location": "Rotterdam, Netherlands",
+  "website": "https://2027.eshg.org",
+  "weight": 16,
+  "featured": false,
+  "updatedAt": "2026-12-24"
+}
