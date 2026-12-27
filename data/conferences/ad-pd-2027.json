@@ -1,0 +1,15 @@
+{
+  "id": "ad-pd-2027",
+  "name": "AD/PD",
+  "fullName": "International Conference on Alzheimer's and Parkinson's Diseases",
+  "year": 2027,
+  "field": "NEURO",
+  "deadline": "2026-11-18T23:59:59",
+  "deadlineNote": "Late-breaking abstracts",
+  "tz": "UTC+1",
+  "location": "Barcelona, Spain",
+  "website": "https://adpd.kenes.com",
+  "weight": 14,
+  "featured": false,
+  "updatedAt": "2026-12-24"
+}
