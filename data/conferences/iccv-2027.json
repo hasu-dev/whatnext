@@ -1,0 +1,20 @@
+{
+  "id": "iccv-2027",
+  "name": "ICCV",
+  "fullName": "IEEE/CVF International Conference on Computer Vision",
+  "year": 2027,
+  "field": "VISION",
+  "tags": [
+    "computer-vision",
+    "deep-learning",
+    "machine-learning"
+  ],
+  "deadline": "2027-03-11T23:59:59",
+  "abstractDeadline": "2027-03-04T23:59:59",
+  "deadlineNote": "Abstract date is paper enrollment",
+  "location": "Hong Kong, China",
+  "website": "https://iccv.thecvf.com/Conferences/2027",
+  "weight": 20,
+  "featured": true,
+  "updatedAt": "2026-12-24"
+}
