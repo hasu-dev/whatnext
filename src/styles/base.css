@@ -199,6 +199,7 @@ button {
   margin-left: auto;
 }
 
+.chip--closed,
 .chip--add {
   display: inline-flex;
   align-items: center;
