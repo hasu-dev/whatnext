@@ -1,0 +1,20 @@
+{
+  "id": "sigmod-2028",
+  "name": "SIGMOD",
+  "fullName": "ACM SIGMOD International Conference on Management of Data",
+  "year": 2028,
+  "field": "DATA",
+  "tags": [
+    "databases",
+    "data-mining",
+    "systems"
+  ],
+  "deadline": "2027-01-17T23:59:59",
+  "abstractDeadline": "2027-01-10T23:59:59",
+  "deadlineNote": "Round 1",
+  "location": "Seoul, South Korea",
+  "website": "https://2028.sigmod.org",
+  "weight": 18,
+  "featured": false,
+  "updatedAt": "2026-12-24"
+}
